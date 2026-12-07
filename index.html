@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f5f8" />
+  <title>Folio — a calmer way to write</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="brand-mark icon-button" title="Folio home" aria-label="Folio home"><span class="material-symbols-rounded">description</span></button>
+      <div class="document-name-wrap">
+        <input id="doc-title" class="document-name" aria-label="Document name" value="Field notes" maxlength="80" />
+        <span class="save-state" id="save-state"><i></i> Saved</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-button" id="undo" title="Undo" aria-label="Undo"><span class="material-symbols-rounded">undo</span></button>
+        <button class="icon-button" id="redo" title="Redo" aria-label="Redo"><span class="material-symbols-rounded">redo</span></button>
+        <span class="top-divider"></span>
+        <button class="icon-button" id="import-button" title="Open a document" aria-label="Open a document"><span class="material-symbols-rounded">drive_folder_upload</span></button>
+        <button class="icon-button" id="export-button" title="Download as Word document" aria-label="Download as Word document"><span class="material-symbols-rounded">download</span></button>
+        <button class="icon-button accent-icon" id="share-button" title="Share document" aria-label="Share document"><span class="material-symbols-rounded">ios_share</span></button>
+        <input id="file-input" type="file" accept=".docx,.doc,.html,.htm,.txt" hidden />
+      </div>
+    </header>
+
+    <main class="workspace">
+      <div class="workspace-topline">
+        <div class="crumbs"><span class="material-symbols-rounded">folder_open</span><span>My documents</span><span class="material-symbols-rounded crumb-chevron">chevron_right</span><span class="crumb-current" id="crumb-title">Field notes</span></div>
+        <div class="view-actions">
+          <button class="icon-button small" id="find-button" title="Find in document" aria-label="Find in document"><span class="material-symbols-rounded">search</span></button>
+          <button class="icon-button small" id="zoom-out" title="Zoom out" aria-label="Zoom out"><span class="material-symbols-rounded">remove</span></button>
+          <span class="zoom-value" id="zoom-label">100%</span>
+          <button class="icon-button small" id="zoom-in" title="Zoom in" aria-label="Zoom in"><span class="material-symbols-rounded">add</span></button>
+          <button class="icon-button small" id="focus-button" title="Focus mode" aria-label="Focus mode"><span class="material-symbols-rounded">center_focus_strong</span></button>
+        </div>
+      </div>
+
+      <div class="page-viewport" id="page-viewport">
+        <div class="paper-shadow">
+          <article id="editor" class="page" contenteditable="true" spellcheck="true" autocapitalize="sentences" inputmode="none" aria-label="Document editor">
+            <h1>Field notes</h1>
+            <p class="lead">A place for ideas to take shape.</p>
+            <p>Good writing starts with room to think. Use this page to gather the details, sketch out a plan, and find the words that make it clear.</p>
+            <h2>Today’s focus</h2>
+            <ul><li>Collect the ideas worth keeping</li><li>Give the important ones a little space</li><li>Turn a first draft into something useful</li></ul>
+            <p>Tap anywhere to continue writing.</p>
+          </article>
+          <div class="page-number"><span class="material-symbols-rounded">description</span><span id="page-info">1 page</span><span class="page-dot"></span><span id="word-count">0 words</span></div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bottom-area" id="bottom-area">
+      <nav class="ribbon" aria-label="Formatting and insert tools">
+        <div class="ribbon-group history-group">
+          <button class="tool-button" id="format-painter" title="Format painter" aria-label="Format painter"><span class="material-symbols-rounded">format_paint</span></button>
+          <button class="tool-button" data-command="bold" title="Bold" aria-label="Bold"><span class="material-symbols-rounded">format_bold</span></button>
+          <button class="tool-button" data-command="italic" title="Italic" aria-label="Italic"><span class="material-symbols-rounded">format_italic</span></button>
+          <button class="tool-button" data-command="underline" title="Underline" aria-label="Underline"><span class="material-symbols-rounded">format_underlined</span></button>
+          <button class="tool-button" data-command="strikeThrough" title="Strikethrough" aria-label="Strikethrough"><span class="material-symbols-rounded">format_strikethrough</span></button>
+          <button class="tool-button" id="text-color-button" title="Text color" aria-label="Text color"><span class="material-symbols-rounded">format_color_text</span><span class="color-indicator"></span><input type="color" id="text-color" value="#202938" tabindex="-1" aria-label="Choose text color" /></button>
+          <button class="tool-button" id="highlight-button" title="Highlight color" aria-label="Highlight color"><span class="material-symbols-rounded">ink_highlighter</span><span class="color-indicator highlight-indicator"></span><input type="color" id="highlight-color" value="#ffdf85" tabindex="-1" aria-label="Choose highlight color" /></button>
+        </div>
+        <span class="ribbon-separator"></span>
+        <div class="ribbon-group paragraph-group">
+          <button class="tool-button" data-command="insertUnorderedList" title="Bulleted list" aria-label="Bulleted list"><span class="material-symbols-rounded">format_list_bulleted</span></button>
+          <button class="tool-button" data-command="insertOrderedList" title="Numbered list" aria-label="Numbered list"><span class="material-symbols-rounded">format_list_numbered</span></button>
+          <button class="tool-button" data-command="justifyLeft" title="Align left" aria-label="Align left"><span class="material-symbols-rounded">format_align_left</span></button>
+          <button class="tool-button" data-command="justifyCenter" title="Align center" aria-label="Align center"><span class="material-symbols-rounded">format_align_center</span></button>
+          <button class="tool-button" data-command="justifyRight" title="Align right" aria-label="Align right"><span class="material-symbols-rounded">format_align_right</span></button>
+          <button class="tool-button" data-command="justifyFull" title="Justify" aria-label="Justify"><span class="material-symbols-rounded">format_align_justify</span></button>
+          <button class="tool-button" id="indent-button" title="Indent paragraph" aria-label="Indent paragraph"><span class="material-symbols-rounded">format_indent_increase</span></button>
+        </div>
+        <span class="ribbon-separator"></span>
+        <div class="ribbon-group insert-group">
+          <button class="tool-button" id="heading-button" title="Heading style" aria-label="Heading style"><span class="material-symbols-rounded">title</span></button>
+          <button class="tool-button" id="table-button" title="Insert table" aria-label="Insert table"><span class="material-symbols-rounded">table</span></button>
+          <button class="tool-button" id="image-button" title="Insert image" aria-label="Insert image"><span class="material-symbols-rounded">image</span></button>
+          <button class="tool-button" id="chart-button" title="Insert chart" aria-label="Insert chart"><span class="material-symbols-rounded">bar_chart</span></button>
+          <button class="tool-button" id="link-button" title="Insert link" aria-label="Insert link"><span class="material-symbols-rounded">link</span></button>
+          <button class="tool-button" id="more-tools" title="More tools" aria-label="More tools"><span class="material-symbols-rounded">more_horiz</span></button>
+        </div>
+        <div class="ribbon-spacer"></div>
+        <button class="dock-toggle" id="keyboard-toggle" title="Show or hide keyboard" aria-label="Show or hide keyboard"><span class="material-symbols-rounded">keyboard</span></button>
+      </nav>
+
+      <section class="keyboard-shell" id="keyboard-shell" aria-label="On-screen keyboard">
+        <div class="keyboard-accessory">
+          <button class="accessory-button" id="accessory-keyboard" title="Hide keyboard" aria-label="Hide keyboard"><span class="material-symbols-rounded">keyboard_hide</span></button>
+          <span class="accessory-divider"></span>
+          <button class="accessory-button" id="tab-key" title="Insert tab" aria-label="Insert tab"><span class="material-symbols-rounded">keyboard_tab</span></button>
+          <span class="accessory-divider"></span>
+          <button class="accessory-button" id="copy-button" title="Copy selection" aria-label="Copy selection"><span class="material-symbols-rounded">content_copy</span></button>
+          <button class="accessory-button" id="paste-button" title="Paste with formatting" aria-label="Paste with formatting"><span class="material-symbols-rounded">content_paste</span></button>
+          <button class="accessory-button match-style" id="paste-match-button" title="Paste and match style" aria-label="Paste and match style"><span class="material-symbols-rounded">format_paint</span></button>
+          <span class="accessory-status" id="clipboard-status"></span>
+        </div>
+        <div class="keyboard" id="keyboard">
+          <div class="suggestion-row" id="suggestion-row"><button class="suggestion" data-suggestion="Today">Today</button><span></span><button class="suggestion" data-suggestion="I">I</button><button class="suggestion" id="emoji-button" title="Emoji" aria-label="Emoji"><span class="material-symbols-rounded">sentiment_satisfied</span></button></div>
+          <div class="key-rows" id="key-rows">
+            <div class="key-row" data-row="1"></div>
+            <div class="key-row" data-row="2"></div>
+            <div class="key-row" data-row="3"></div>
+            <div class="key-row bottom-key-row" data-row="4"></div>
+          </div>
+          <div class="keyboard-foot"><button class="globe-button" id="language-button" title="Keyboard language" aria-label="Keyboard language"><span class="material-symbols-rounded">language</span></button><span class="keyboard-spacer"></span><button class="dictation-button" id="dictation-button" title="Dictation" aria-label="Dictation"><span class="material-symbols-rounded">mic</span></button></div>
+        </div>
+      </section>
+      <div class="statusbar"><div class="status-left"><span class="status-dot"></span><span>All changes saved</span><span class="status-divider"></span><span id="char-count">1,284 characters</span></div><div class="status-right"><span class="material-symbols-rounded">spellcheck</span><span>English (US)</span><button class="icon-button status-icon" title="Accessibility" aria-label="Accessibility"><span class="material-symbols-rounded">accessibility_new</span></button></div></div>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="dialog-root"></div>
+  <script src="app.js"></script>
+</body>
+</html>
