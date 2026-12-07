@@ -4,15 +4,24 @@ A browser-based writing prototype with a bottom formatting ribbon and custom on-
 
 ## Run
 
-Open `index.html` in a modern browser, or serve this directory over HTTP (for example `python3 -m http.server 5173`). The document autosaves in local storage in the current browser.
+Open `index.html` in a modern browser, or serve this directory over HTTP (for example `python3 -m http.server 5173`). The document autosaves in the current browser's local storage.
 
 ## Included
 
-- Content-editable document with common text formatting, lists, alignment, links, tables, images, and a simple bar chart card.
+- Content-editable document with bold, italic, underline, strike-through, text/highlight color, headings, lists, alignment, links, tables, images, and a simple bar chart card.
 - Bottom ribbon with icon-first controls using Material Symbols Rounded.
-- Custom touch keyboard with nearest-key hit testing, long-press alternate characters, shift, punctuation, an accessory row, and clipboard actions.
-- Local autosave, search, zoom, focus mode, dictation where supported, and a basic Word `.docx` import/export path.
+- Custom touch keyboard with nearest-key hit testing (including gaps), long-press alternate characters, shift, number/symbol layout, return/backspace/space, and an accessory row for keyboard visibility, tab, copy, rich paste, and paste-match-style.
+- Autosave, word/character counts, search, zoom, focus mode, and dictation where the browser supports it.
+- Basic `.docx` import/export. Import reads Word paragraphs and simple tables, heading styles, inline bold/italic/underline, alignment, and numbering. Export writes a minimal OOXML package with paragraphs, inline formatting, lists, alignment, and tables.
 
-## Scope
+## Compatibility and architecture
 
-This is a browser editor prototype. The browser shapes text through its own font engine; a per-character glyph pointer model would mis-handle ligatures, combining marks, bidirectional text, and contextual scripts. The `.docx` path handles basic paragraphs and inline bold, italic, underline, and alignment. It does not implement Microsoft's full Word or Excel feature sets, collaborative editing, pagination fidelity, or HarfBuzz/GPU text rendering.
+This is a browser editor prototype, not a full Word or Excel replacement. Legacy binary `.doc` files, `.xlsx`, collaborative editing, full pagination fidelity, embedded image round-tripping, and editable chart data in Word exports are not supported. The chart card is a simple browser-side bar chart; its values are exported as descriptive text.
+
+The current document is rich HTML in `contenteditable`, autosaved as an HTML snapshot in `localStorage`. The browser performs text shaping and layout. This keeps the current prototype compatible with browser input, selection, accessibility, and complex scripts, but it does not use a custom B-tree, worker-based layout, C++ HarfBuzz, or GPU glyph renderer.
+
+For a future custom renderer, store text and formatting in a run-aware document tree with leaves near 1024 code points, plus paragraph and line-box summaries. Treat HarfBuzz clusters and unsafe-to-break boundaries as the unit of shaping invalidation; a character cannot own a stable glyph pointer because ligatures, combining marks, bidi reordering, and contextual scripts map many-to-many between text and glyphs. Keep shaped run data separate from source text. A future GPU glyph atlas should use explicit resource lifetimes and a cache key containing the font resource, variation settings, features, glyph ID, and pixel size; GPU textures need explicit disposal, so a weak map alone is not sufficient. A browser C++ HarfBuzz integration would need a WebAssembly build and a custom rendering pipeline before worker/GPU layout can replace the browser engine safely.
+
+## Verification
+
+A headless Chromium pass checked keyboard gap selection, long-press accents, shift, accessory tab, autosave restoration, basic DOCX import/export, ZIP/XML validity, and a 390 px viewport. It does not establish compatibility with Microsoft Word versions or Excel.
